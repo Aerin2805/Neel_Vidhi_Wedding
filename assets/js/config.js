@@ -14,7 +14,7 @@ const CONFIG = {
   studio: {
     name: "AEREMI DIGITAL", credit: "Digital invitation crafted by",
     // Demo website: replace with the real company link once live. Add an Instagram handle later to show that button.
-    url: "https://aeremi-digital.example.com", whatsapp: "+919409245810", instagram: "",
+    url: "https://aeremi-digital.vercel.app/", whatsapp: "+919409245810", instagram: "",
     enquiry: "આવું ડિજિટલ આમંત્રણ બનાવવા સંપર્ક કરો",
     whatsappMessage: "Hi AEREMI DIGITAL, I saw the Neel & Vidhi wedding invitation and would like a digital invitation.",
     campaign: "neel-vidhi-wedding",
