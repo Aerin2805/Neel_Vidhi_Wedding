@@ -1,0 +1,113 @@
+/* Kesariya Bandhani theme: ivory paper, kumkum red, kesar saffron, haldi yellow and antique zari gold. */
+:root {
+  --ivory:#fffaf0; --cream:#fbf1de; --sand:#f3e2c0;
+  --red:#8f1d1d; --red-deep:#5c0f0f; --red-bright:#b0281c;
+  --saffron:#e07b16; --saffron-deep:#a3520e; --marigold:#f2a024; --haldi:#f4c445;
+  --gold:#b8862e; --gold-light:#e7c97f; --gold-pale:#f3e2b3; --hairline:#b8862e66;
+  --ink:#4a2a1a; --muted:#7c5a3c; --leaf:#5f7f2a; --lotus:#f2b2a6;
+  --ease-soft:cubic-bezier(.33,0,.15,1);
+  --small:'Hind Vadodara','Noto Sans Gujarati',sans-serif; --serif:'Noto Serif Gujarati',serif; --latin:'Playfair Display',serif;
+  /* Gujarati bandhani tie-dye: four-dot clusters on a repeating 18px grid. */
+  --bandhani:radial-gradient(circle,#f6dc9a 0 1.1px,transparent 1.7px) 0 -4px/18px 18px,radial-gradient(circle,#f6dc9a 0 1.1px,transparent 1.7px) 4px 0/18px 18px,radial-gradient(circle,#f6dc9a 0 1.1px,transparent 1.7px) 0 4px/18px 18px,radial-gradient(circle,#f6dc9a 0 1.1px,transparent 1.7px) -4px 0/18px 18px;
+  --bandhani-faint:radial-gradient(circle,#f6dc9a40 0 1px,transparent 1.6px) 0 -4px/18px 18px,radial-gradient(circle,#f6dc9a40 0 1px,transparent 1.6px) 4px 0/18px 18px,radial-gradient(circle,#f6dc9a40 0 1px,transparent 1.6px) 0 4px/18px 18px,radial-gradient(circle,#f6dc9a40 0 1px,transparent 1.6px) -4px 0/18px 18px;
+}
+* { box-sizing:border-box; }
+html { scroll-behavior:smooth; background:var(--cream); -webkit-text-size-adjust:100%; }
+body { margin:0; color:var(--ink); font-family:var(--small); letter-spacing:.01em; background:radial-gradient(ellipse at 50% 12%,var(--ivory) 0%,var(--cream) 55%,#f6e4c4 100%); overflow-x:hidden; }
+body.locked { overflow:hidden; }
+button,a { -webkit-tap-highlight-color:transparent; }
+button { font:inherit; cursor:pointer; touch-action:manipulation; }
+button:focus-visible,a:focus-visible { outline:2px solid var(--red); outline-offset:5px; }
+h1:focus,h2:focus { outline:none; }
+img { display:block; max-width:100%; }
+h1,h2,h3,p { margin:0; }
+h1,h2,h3 { font-family:var(--serif); font-weight:400; letter-spacing:.015em; }
+.sr-only { position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; }
+[hidden] { display:none !important; }
+main { position:relative; z-index:1; max-width:520px; margin:0 auto; }
+
+/* Background layers stay behind content so text is never covered. */
+.paper-grain { position:fixed; inset:0; z-index:0; pointer-events:none; opacity:.26; background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Cpath fill='%23b0864a' opacity='.18' filter='url(%23n)' d='M0 0h180v180H0z'/%3E%3C/svg%3E"); }
+.ambient { position:fixed; inset:0; overflow:hidden; pointer-events:none; z-index:0; }
+.edge-flower { position:absolute; width:120px; opacity:.92; will-change:transform; }
+.edge-flower img { width:100%; opacity:0; transform:scale(.4) rotate(-35deg); transition:transform 2.8s var(--ease-soft),opacity 1.6s ease; }
+.bloomed .edge-flower img { opacity:1; transform:none; animation:bloomSway 10s ease-in-out 2.8s infinite alternate; }
+.bloomed .edge-flower:nth-child(2) img { transition-delay:.45s; animation-delay:3.25s; animation-duration:12s; }
+.edge-flower.top-right { top:40%; right:-58px; }
+.edge-flower.bottom-left { bottom:-30px; left:-40px; width:112px; }
+.gold-dust { position:absolute; inset:0; overflow:hidden; pointer-events:none; }
+.dust { position:absolute; bottom:-12px; border-radius:50%; background:radial-gradient(circle,#fff6d6 0%,#e7c97fc7 50%,transparent 72%); opacity:0; animation:dustRise calc(var(--t) * 1.3) linear var(--delay) infinite; }
+.garlands { position:fixed; top:0; left:0; right:0; height:0; z-index:6; pointer-events:none; }
+.marigold { position:absolute; width:31px; top:-12px; transform-origin:50% 0; will-change:transform; }
+.marigold img { width:100%; transform-origin:50% 0; animation:garlandSway 8s ease-in-out infinite alternate; }
+.marigold.left { left:15px; }
+.marigold.right { right:15px; }
+.marigold.right img { animation-delay:-3.5s; }
+.toran { position:absolute; top:0; left:0; width:100%; height:auto; pointer-events:none; z-index:2; }
+.scroll-progress { position:fixed; top:0; left:0; right:0; height:2px; z-index:7; pointer-events:none; transform-origin:0 50%; transform:scaleX(0); background:linear-gradient(90deg,var(--haldi),var(--saffron) 50%,var(--red)); }
+
+/* Shared section pieces. */
+.section-kicker { margin-bottom:12px; font-size:11px; letter-spacing:.06em; color:var(--saffron-deep); }
+.lotus-divider { width:54px; height:42px; object-fit:contain; margin:14px auto 24px; }
+.flourish { width:150px; height:25px; object-fit:contain; margin:12px auto 10px; }
+.divider { display:flex; justify-content:center; align-items:center; gap:12px; margin:14px auto 12px; color:var(--gold); font-size:9px; }
+.divider::before,.divider::after { content:''; width:46px; height:1px; background:linear-gradient(90deg,transparent,var(--gold)); }
+.divider::after { transform:rotate(180deg); }
+.action-button { display:inline-flex; align-items:center; justify-content:center; gap:8px; min-height:46px; padding:10px 22px; border-radius:24px; border:1px solid var(--hairline); background:var(--ivory); color:var(--red); font-size:14px; letter-spacing:.03em; text-decoration:none; box-shadow:0 6px 18px -12px #8f1d1d59; transition:transform .3s var(--ease-soft); }
+.action-button:active { transform:scale(.97); }
+.action-button.primary { background:linear-gradient(135deg,var(--red-bright),var(--red) 55%,#741515); border-color:var(--red); color:var(--gold-pale); box-shadow:0 10px 22px -12px #8f1d1db3; }
+.action-button svg { width:18px; height:18px; flex-shrink:0; }
+
+/* Soft blur-in reveal; blur is applied only to text blocks, never to large areas. */
+.reveal { opacity:0; transform:translateY(7px); transition:opacity 1.3s var(--ease-soft) var(--d,0s),transform 1.4s var(--ease-soft) var(--d,0s),filter 1.4s var(--ease-soft) var(--d,0s); }
+.entered .reveal { opacity:1; transform:translateY(0); }
+.reveal.blur-in { filter:blur(4px); }
+.entered .reveal.blur-in { filter:none; }
+
+/* Music control with a live equaliser while playing. */
+.music-button { position:fixed; right:17px; bottom:max(17px,env(safe-area-inset-bottom)); z-index:10; width:45px; height:45px; display:grid; place-items:center; border:1px solid var(--hairline); border-radius:50%; background:#fffaf0f2; color:var(--red); box-shadow:0 6px 18px -8px #8f1d1d4d; }
+.music-button svg { width:18px; height:18px; }
+.music-button .equalizer { display:none; align-items:flex-end; gap:2px; height:15px; }
+.music-button .equalizer i { width:2.5px; height:100%; border-radius:2px; background:var(--red); transform-origin:50% 100%; animation:equalize 1.3s ease-in-out infinite; }
+.music-button .equalizer i:nth-child(2) { animation-delay:-.5s; animation-duration:1.05s; background:var(--saffron); }
+.music-button .equalizer i:nth-child(3) { animation-delay:-.25s; animation-duration:1.45s; }
+.music-button .equalizer i:nth-child(4) { animation-delay:-.75s; animation-duration:1.2s; background:var(--saffron); }
+.music-button.playing .equalizer { display:flex; }
+.music-button.playing .music-note { display:none; }
+.music-button.playing::after { content:''; position:absolute; inset:-1px; border-radius:50%; border:1px solid var(--gold); animation:ringPulse 3.2s var(--ease-soft) infinite; pointer-events:none; }
+.music-button[aria-disabled="true"] { opacity:.55; }
+
+/* Light/dark toggle sits opposite the music control and stays above the opening screen. */
+.theme-toggle { position:fixed; left:17px; bottom:max(17px,env(safe-area-inset-bottom)); z-index:25; width:45px; height:45px; display:grid; place-items:center; border:1px solid var(--hairline); border-radius:50%; background:#fffaf0f2; color:var(--red); box-shadow:0 6px 18px -8px #8f1d1d4d; transition:transform .4s var(--ease-soft),background-color .5s ease,color .5s ease; }
+.theme-toggle:active { transform:scale(.92); }
+.theme-toggle svg { grid-area:1/1; width:19px; height:19px; transition:transform .6s var(--ease-soft),opacity .4s ease; }
+.theme-toggle .icon-sun { opacity:0; transform:rotate(-90deg) scale(.6); }
+
+/* Marigold, haldi, kumkum and jasmine petal showers. */
+.particles { position:fixed; inset:0; pointer-events:none; z-index:30; overflow:hidden; }
+.petal { position:absolute; top:-30px; width:11px; height:15px; border-radius:80% 0 75% 30%; background:linear-gradient(135deg,#f7b23e,#e46f10); animation:petalFall calc(var(--duration) * 1.15) cubic-bezier(.3,.1,.4,1) forwards; }
+.petal:nth-child(4n+2) { background:linear-gradient(135deg,#f7d756,#e0a312); }
+.petal:nth-child(4n+3) { width:8px; height:11px; background:linear-gradient(135deg,#d2402e,#8f1d1d); }
+.petal:nth-child(4n) { background:linear-gradient(135deg,#fffdf6,#efe3c8); }
+.petal.confetti { width:4px; height:8px; border-radius:1px; background:var(--gold-light); }
+.petal.confetti:nth-child(2n) { background:var(--saffron); }
+
+.offscreen * { animation-play-state:paused !important; }
+
+@keyframes breathe { 0%,100% { opacity:.55; } 50% { opacity:1; } }
+@keyframes garlandSway { from { transform:rotate(-2.5deg); } to { transform:rotate(2.5deg); } }
+@keyframes bloomSway { from { transform:rotate(-3deg); } to { transform:rotate(3deg); } }
+@keyframes petalFall { to { transform:translate3d(var(--drift),110vh,0) rotate(var(--spin)); opacity:.1; } }
+@keyframes dustRise { 0% { transform:translate3d(0,0,0); opacity:0; } 15%,80% { opacity:calc(var(--o) * .75); } 100% { transform:translate3d(var(--x),-105vh,0); opacity:0; } }
+@keyframes spin { to { transform:rotate(360deg); } }
+@keyframes glowBreath { 0%,100% { opacity:.65; transform:scale(.94); } 50% { opacity:1; transform:scale(1.04); } }
+@keyframes flicker { 0% { transform:scale(1,1) rotate(-2deg); } 50% { transform:scale(.92,1.08) rotate(2deg); } 100% { transform:scale(1.05,.95) rotate(-1deg); } }
+@keyframes twinkle { 0%,100% { opacity:0; transform:scale(.4); } 50% { opacity:1; transform:scale(1); } }
+@keyframes goldShimmer { 0%,100% { background-position:100% 0; } 50% { background-position:0 0; } }
+@keyframes fadeIn { to { opacity:1; } }
+@keyframes ringPulse { 0% { transform:scale(1); opacity:.7; } 100% { transform:scale(1.28); opacity:0; } }
+@keyframes equalize { 0%,100% { transform:scaleY(.3); } 50% { transform:scaleY(1); } }
+
+@media (min-width:600px) {
+  .ambient,.garlands { width:650px; left:50%; right:auto; transform:translateX(-50%); }
+}

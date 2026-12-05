@@ -1,0 +1,27 @@
+/* સત્કાર સમારંભ: kumkum-red bandhani card with zari gold text, sparkles and blooming marigold corners. */
+.reception { position:relative; padding:60px 22px 90px; }
+.reception-card { position:relative; overflow:hidden; padding:48px 26px 76px; text-align:center; color:var(--gold-light); border-radius:16px 16px 6px 6px; background:var(--bandhani-faint),radial-gradient(ellipse at 50% 0%,#b3302a 0%,transparent 62%),radial-gradient(ellipse at 50% 115%,var(--red-deep) 0%,transparent 60%),var(--red); box-shadow:0 30px 60px -22px #5c0f0fa6,0 0 0 1px #b8862e80; }
+.reception-card::before,.reception-card::after { content:''; position:absolute; inset:10px; border:1px solid #e7c97fa6; border-radius:10px 10px 3px 3px; pointer-events:none; }
+.reception-card::after { inset:15px; border-color:#e7c97f40; }
+.reception-card > :not(.bloom):not(.sparkles) { position:relative; z-index:1; }
+.bloom { position:absolute; width:150px; pointer-events:none; animation:bloomSway 10s ease-in-out infinite alternate; }
+.bloom-top { top:-50px; left:-52px; transform-origin:0 0; }
+.bloom-bottom { bottom:-60px; right:-56px; transform-origin:100% 100%; animation-delay:-4s; }
+.bloom img { opacity:0; transform:scale(.25) rotate(-70deg); transition:transform 2.6s var(--ease-soft) .5s,opacity 1.6s ease .5s; }
+.bloom-bottom img { transform:scale(.25) rotate(110deg); }
+.entered .bloom img { opacity:.95; transform:scale(1) rotate(0); }
+.entered .bloom-bottom img { transform:scale(1) rotate(180deg); }
+.sparkles { position:absolute; inset:0; pointer-events:none; }
+.sparkle { position:absolute; width:10px; height:10px; opacity:0; background:#f6dc9a; clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%); animation:twinkle 3.6s ease-in-out infinite; }
+.reception-ganesh { width:54px; height:60px; object-fit:contain; margin:0 auto 10px; }
+.reception-kicker { font-size:12px; letter-spacing:.06em; color:var(--gold-pale); }
+.reception h2 { font-size:31px; letter-spacing:.03em; line-height:1.7; color:var(--gold-light); }
+@supports ((-webkit-background-clip:text) or (background-clip:text)) {
+  .reception h2 { background:linear-gradient(100deg,#d4a54e 20%,#fbe7b4 45%,#d4a54e 70%); background-size:250% 100%; -webkit-background-clip:text; background-clip:text; color:transparent; animation:goldShimmer 8s ease-in-out infinite; }
+}
+.reception .event-details { color:#fdf0d6; }
+.reception .detail-row dt { color:var(--gold-light); }
+.reception .invitee-line { color:var(--gold-pale); }
+.pratishthan-label { margin-bottom:5px; font-size:11px; letter-spacing:.07em; color:var(--gold-light); }
+.pratishthan-names { font-family:var(--serif); font-size:15px; line-height:1.9; color:#fbe7b4; }
+.pratishthan-address { margin-top:6px; font-size:12px; color:var(--gold-pale); line-height:1.7; }

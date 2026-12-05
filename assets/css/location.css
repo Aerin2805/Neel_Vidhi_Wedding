@@ -1,0 +1,33 @@
+/* સ્થળ: venue tabs, cream illustrated map with a kumkum-red route and pin, address actions. */
+.location { position:relative; padding:60px 24px 40px; text-align:center; }
+.location h2 { font-size:28px; letter-spacing:.03em; color:var(--red); line-height:1.7; }
+.venue-tabs { display:flex; gap:4px; max-width:340px; margin:0 auto 18px; padding:4px; border:1px solid var(--hairline); border-radius:30px; background:#fffaf0cc; }
+.venue-tab { flex:1; min-height:44px; padding:6px 10px; border:0; border-radius:24px; background:none; color:var(--muted); font-size:13px; letter-spacing:.03em; transition:background .5s var(--ease-soft),color .5s ease; }
+.venue-tab[aria-selected="true"] { background:var(--red); color:var(--gold-pale); box-shadow:0 6px 14px -8px #8f1d1da6; }
+.map-card { position:relative; display:block; aspect-ratio:3/2; max-width:400px; margin:0 auto; overflow:hidden; border-radius:16px; border:1px solid #b8862e99; box-shadow:0 20px 40px -20px #5c0f0f59; color:var(--red); text-decoration:none; -webkit-user-select:none; user-select:none; }
+.map-art,.map-route { position:absolute; inset:0; width:100%; height:100%; }
+.route-glow,.route-line { fill:none; stroke-linecap:round; stroke-linejoin:round; stroke-dasharray:var(--len); stroke-dashoffset:var(--len); }
+.route-glow { stroke:#fffaf0; stroke-width:9; }
+.route-line { stroke:var(--red); stroke-width:3.5; }
+.drawing .route-glow,.drawing .route-line { animation:routeDraw 2.2s cubic-bezier(.45,.05,.25,1) .3s forwards; }
+.route-traveller { fill:var(--marigold); stroke:#fffaf0; stroke-width:1.5; opacity:0; }
+.drawing .route-traveller { animation:fadeIn .6s ease 2.4s forwards; }
+.route-start { fill:#fffaf0; stroke:var(--red); stroke-width:2.5; }
+.map-pin { opacity:0; }
+.drawing .map-pin { opacity:1; }
+.drawing .pin-drop { animation:pinDrop .9s cubic-bezier(.3,1.5,.5,1) 2.1s both; }
+.pin-pulse { fill:none; stroke:var(--red); stroke-width:1.5; transform-box:fill-box; transform-origin:center; animation:pinPulse 2.6s ease-out infinite; }
+.map-label { position:absolute; padding:2px 9px; border-radius:12px; border:1px solid var(--hairline); background:#fffaf0eb; color:var(--red); font-size:11px; line-height:1.6; white-space:nowrap; pointer-events:none; }
+.map-label.end { opacity:0; transition:opacity .6s ease; }
+.drawing .map-label.end { opacity:1; transition-delay:2.6s; }
+.map-open { position:absolute; right:10px; bottom:10px; display:flex; align-items:center; gap:6px; padding:4px 10px; border-radius:20px; border:1px solid var(--hairline); background:#fffaf0ee; font-size:11px; }
+.map-open svg { width:13px; height:13px; }
+.venue-name { margin-top:18px; font-size:21px; color:var(--red); line-height:1.6; }
+.venue-occasions { font-size:12px; letter-spacing:.02em; color:var(--saffron-deep); line-height:1.8; text-wrap:balance; }
+.venue-address { margin-top:4px; font-size:13px; line-height:1.8; }
+.venue-actions { display:flex; flex-wrap:wrap; justify-content:center; gap:10px; margin-top:16px; }
+.copy-status { min-height:24px; margin-top:8px; font-size:12px; color:var(--muted); }
+
+@keyframes routeDraw { to { stroke-dashoffset:0; } }
+@keyframes pinDrop { from { transform:translateY(-40px); opacity:0; } to { transform:translateY(0); opacity:1; } }
+@keyframes pinPulse { 0% { transform:scale(.4); opacity:.8; } 100% { transform:scale(2.2); opacity:0; } }

@@ -1,0 +1,49 @@
+/* શુભ પ્રસંગો: swipeable 3D card carousel on ivory cards with red titles and gold lines. */
+.festivities { position:relative; padding:70px 0; text-align:center; overflow:hidden; }
+.festivities h2 { font-size:28px; letter-spacing:.03em; color:var(--red); line-height:1.7; }
+.carousel { --card-w:min(76vw,290px); position:relative; margin-top:6px; }
+.carousel-stage { --drag:0px; position:relative; height:462px; perspective:1100px; touch-action:pan-y; outline:none; }
+.carousel-stage:focus-visible { outline:2px solid var(--red); outline-offset:-2px; border-radius:14px; }
+.event-card { position:absolute; top:6px; left:0; right:0; width:var(--card-w); height:440px; margin:auto; cursor:pointer; -webkit-user-select:none; user-select:none; will-change:transform; transition:transform .8s var(--ease-soft),opacity .8s ease; }
+.carousel-stage.dragging .event-card { transition:none; }
+.card-inner { position:relative; height:100%; display:flex; flex-direction:column; overflow:hidden; border-radius:150px 150px 14px 14px; background:var(--ivory); border:1px solid #b8862eb3; box-shadow:0 22px 40px -18px #5c0f0f59; }
+.card-inner::after { content:''; position:absolute; inset:5px; border:1px solid #e0782040; border-radius:145px 145px 10px 10px; pointer-events:none; }
+.event-card.side .card-inner { filter:blur(1.4px); }
+.event-card[aria-hidden="true"] * { animation-play-state:paused; }
+.card-scene { flex:1; min-height:0; width:100%; object-fit:cover; object-position:50% 38%; pointer-events:none; }
+.card-panel { position:relative; padding:31px 18px 18px; background:linear-gradient(var(--ivory),#fbefd8); border-top:1px solid #b8862e80; }
+.card-icon { position:absolute; top:-26px; left:50%; width:52px; height:52px; margin-left:-26px; display:grid; place-items:center; border-radius:50%; background:var(--ivory); border:1px solid var(--gold); color:var(--saffron-deep); box-shadow:0 6px 14px #5c0f0f1f,0 0 0 4px #fffaf0b3; }
+.card-icon svg { width:30px; height:30px; overflow:visible; }
+.card-number { font-size:11px; letter-spacing:.06em; color:var(--saffron-deep); }
+.card-title { font-size:20px; color:var(--red); line-height:1.6; margin:1px 0 9px; }
+.event-details { width:fit-content; max-width:100%; margin:0 auto; display:grid; gap:6px; text-align:left; }
+.detail-row { display:flex; align-items:flex-start; gap:9px; font-size:13px; line-height:1.6; }
+.detail-row dt { flex-shrink:0; width:18px; height:18px; margin-top:2px; color:var(--gold); }
+.detail-row dt svg { display:block; width:18px; height:18px; }
+.detail-row dd { margin:0; }
+.invitee-line { margin-top:9px; font-size:12px; color:var(--muted); }
+.ic-flame { transform-box:fill-box; transform-origin:50% 100%; animation:flicker 1.8s ease-in-out infinite alternate; }
+.ic-steam { animation:steamRise 2.8s ease-in-out infinite; }
+.ic-note { animation:noteFloat 2.4s ease-in-out infinite; }
+.ic-bob { transform-box:fill-box; transform-origin:30% 100%; animation:horseBob 2.6s ease-in-out infinite; }
+.ic-ring-left { animation:ringLeft 3.2s ease-in-out infinite; }
+.ic-ring-right { animation:ringRight 3.2s ease-in-out infinite; }
+.ic-spin { transform-box:fill-box; transform-origin:center; animation:spin 18s linear infinite; }
+.swipe-hint { display:flex; justify-content:center; gap:8px; margin-top:4px; font-size:12px; letter-spacing:.04em; color:var(--saffron-deep); transition:opacity .6s ease; }
+.swipe-hint span[aria-hidden] { animation:swipeHint 2.6s ease-in-out infinite; }
+.swipe-hint.used { opacity:0; }
+.carousel-controls { display:flex; align-items:center; justify-content:center; gap:10px; margin-top:8px; }
+.carousel-arrow { width:44px; height:44px; display:grid; place-items:center; border-radius:50%; border:1px solid var(--hairline); background:#fffaf0d9; color:var(--red); }
+.carousel-arrow svg { width:18px; height:18px; }
+.carousel-dots { display:flex; }
+.carousel-dot { width:22px; height:32px; padding:0; border:0; background:none; display:grid; place-items:center; }
+.carousel-dot::after { content:''; width:6px; height:6px; border-radius:50%; background:#b8862e66; transition:transform .5s var(--ease-soft),background .5s ease; }
+.carousel-dot[aria-current="true"]::after { background:var(--red); transform:scale(1.4); }
+.carousel-status { min-height:20px; margin-top:2px; font-size:12px; color:var(--muted); }
+
+@keyframes steamRise { 0% { transform:translateY(3px); opacity:0; } 40% { opacity:1; } 100% { transform:translateY(-4px); opacity:0; } }
+@keyframes noteFloat { 0%,100% { transform:translateY(0); } 50% { transform:translateY(-3px); } }
+@keyframes horseBob { 0%,100% { transform:rotate(-4deg); } 50% { transform:rotate(3deg) translateY(-1px); } }
+@keyframes ringLeft { 0%,100% { transform:translateX(-2px); } 50% { transform:translateX(1px); } }
+@keyframes ringRight { 0%,100% { transform:translateX(2px); } 50% { transform:translateX(-1px); } }
+@keyframes swipeHint { 0%,100% { transform:translateX(-4px); } 50% { transform:translateX(4px); } }

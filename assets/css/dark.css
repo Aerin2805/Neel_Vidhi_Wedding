@@ -1,0 +1,76 @@
+/* "Raat" dark theme: kumkum-black night with diya-gold headings. Paper objects (book, scroll, map) stay light. */
+html[data-theme="dark"] {
+  color-scheme:dark; background:#1a0c0a;
+  --ink:#f1e1c4; --muted:#c8aa86; --saffron-deep:#f2a650; --hairline:#d4a54e59;
+  --surface:#27130f; --surface-2:#311914; --heading:#f0c674; --name:#f4cf7f;
+}
+[data-theme="dark"] body { background:radial-gradient(ellipse at 50% 10%,#3a1a12 0%,#220f0c 50%,#140806 100%); }
+[data-theme="dark"] button:focus-visible,[data-theme="dark"] a:focus-visible { outline-color:var(--heading); }
+[data-theme="dark"] .paper-grain { opacity:.1; }
+[data-theme="dark"] .edge-flower { opacity:.82; }
+[data-theme="dark"] .dust { background:radial-gradient(circle,#fff1c8 0%,#f0c674d9 50%,transparent 72%); }
+
+/* Floating controls */
+[data-theme="dark"] .theme-toggle,[data-theme="dark"] .music-button { background:#27130ff0; color:var(--heading); border-color:#d4a54e66; box-shadow:0 6px 18px -8px #000c; }
+[data-theme="dark"] .theme-toggle .icon-moon { opacity:0; transform:rotate(90deg) scale(.6); }
+[data-theme="dark"] .theme-toggle .icon-sun { opacity:1; transform:none; }
+[data-theme="dark"] .music-button .equalizer i:nth-child(odd) { background:var(--heading); }
+
+/* Opening */
+[data-theme="dark"] .opening { background:radial-gradient(ellipse 110% 70% at 50% 42%,#3d1c13 0%,#24100c 55%,#120705 100%); }
+[data-theme="dark"] .book-aura { background:radial-gradient(closest-side,#f3a54e40 0%,#c0392b24 50%,transparent 100%); }
+[data-theme="dark"] .opening-footer { color:var(--heading); }
+[data-theme="dark"] .open-hint { background:linear-gradient(135deg,#2c1511,#3a1b14); color:var(--heading); border-color:#d4a54e80; box-shadow:0 12px 26px -14px #000c; }
+[data-theme="dark"] .book-pages { box-shadow:0 26px 40px -16px #000000b3,inset 0 0 0 1px #e7d3a8; }
+
+/* Shared */
+[data-theme="dark"] .action-button:not(.primary),[data-theme="dark"] .calendar-button { background:var(--surface); color:var(--heading); border-color:#d4a54e66; box-shadow:0 8px 20px -14px #000c; }
+[data-theme="dark"] .medallion { background:radial-gradient(circle,#3a1b14,#25110d); box-shadow:0 0 0 4px #1a0c0a,0 0 0 5px #f2a65040; }
+
+/* First page and Save the Date */
+[data-theme="dark"] .arch { border-color:#d4a54e80; }
+[data-theme="dark"] .arch::after { border-color:#f2a65033; }
+[data-theme="dark"] .arch-glow { background:radial-gradient(closest-side,#f3a54e24,transparent 100%); }
+[data-theme="dark"] .page-floral { opacity:.38; }
+[data-theme="dark"] .couple-name { color:var(--name); text-shadow:0 0 18px #f0a24a33; }
+[data-theme="dark"] .save-date { background:radial-gradient(ellipse at 50% 50%,#3a1a1299,transparent 72%); }
+[data-theme="dark"] .save-date h2,
+[data-theme="dark"] .festivities h2,
+[data-theme="dark"] .location h2,
+[data-theme="dark"] .closing h2,
+[data-theme="dark"] .venue-name,
+[data-theme="dark"] .closing-line { color:var(--heading); }
+[data-theme="dark"] .scroll-inner .date-day { color:#a3520e; }
+[data-theme="dark"] .scroll-paper { box-shadow:0 16px 30px #00000080; }
+[data-theme="dark"] .countdown b { color:var(--heading); }
+[data-theme="dark"] .countdown > span:not(.sep) { background:linear-gradient(#2c1511,#22100d); border-color:#d4a54e80; box-shadow:inset 0 0 0 3px #27130f,inset 0 0 0 4px #f2a65026,0 12px 22px -16px #000c; }
+
+/* Festivities */
+[data-theme="dark"] .card-inner { background:var(--surface); border-color:#d4a54e66; box-shadow:0 22px 40px -18px #000000b3; }
+[data-theme="dark"] .card-inner::after { border-color:#f2a65026; }
+[data-theme="dark"] .card-panel { background:linear-gradient(#2a1511,#22100d); border-top-color:#d4a54e4d; }
+[data-theme="dark"] .card-icon { background:#2a1511; color:#f2a650; box-shadow:0 6px 14px #0008,0 0 0 4px #1a0c0ab3; }
+[data-theme="dark"] .card-title { color:var(--heading); }
+[data-theme="dark"] .carousel-arrow { background:#27130fd9; color:var(--heading); border-color:#d4a54e66; }
+[data-theme="dark"] .carousel-dot::after { background:#d4a54e55; }
+[data-theme="dark"] .carousel-dot[aria-current="true"]::after { background:#f2a650; }
+
+/* Gurudev blessing */
+[data-theme="dark"] .blessing::before { background:radial-gradient(ellipse 85% 55% at 50% 42%,#5a2a1370 0%,#3d1c1245 35%,transparent 72%); }
+[data-theme="dark"] .sun-rays { opacity:.32; }
+[data-theme="dark"] .lotus-glow { background:radial-gradient(circle,#ffe2b366 0%,#f3a54e33 35%,transparent 70%); }
+[data-theme="dark"] .meditator { fill:#f2a650; stroke:#f2a650; }
+[data-theme="dark"] .blessing h2 { color:#f3b562; }
+[data-theme="dark"] .blessing-wish { color:var(--name); }
+
+/* Reception */
+[data-theme="dark"] .reception-card { box-shadow:0 30px 60px -22px #000000cc,0 0 0 1px #d4a54e80; }
+
+/* Location */
+[data-theme="dark"] .venue-tabs { background:var(--surface); border-color:#d4a54e59; }
+[data-theme="dark"] .map-card { border-color:#d4a54e80; box-shadow:0 20px 40px -20px #000000b3; }
+
+/* Closing */
+[data-theme="dark"] .family-names { color:var(--name); }
+[data-theme="dark"] .credit-name { color:var(--heading); }
+[data-theme="dark"] .opening-credit { text-shadow:0 0 6px #1a0c0a; }
